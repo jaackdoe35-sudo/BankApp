@@ -163,7 +163,7 @@ BankingSystem/
 - **API**: Swagger UI (`/swagger-ui.html`) to exercise every endpoint; Postman collection committed to repo.
 - **End-to-end manual**: sign up → create account → deposit → transfer → issue card → make a Stripe test payment → apply for loan → see repayment schedule → receive notification. Verify balances reconcile against the ledger.
 - **Stripe**: use test cards (e.g. `4242 4242 4242 4242`) and confirm webhooks update payment status.
-- **Deploy smoke test**: hit the live URL, run the same e2e flow against production with seeded demo creds.
+- **Deploy smoke test**: hit the live URL, run the same end-to-end flow against the deployed environment with the configured demo credentials.
 - **Observability**: confirm `/actuator/health` is UP and Grafana shows request/latency metrics.
 
 ---
