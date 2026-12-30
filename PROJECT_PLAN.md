@@ -2,9 +2,9 @@
 
 ## Context
 
-A **resume-grade, deployed banking system** with a Java/Spring Boot backend and a React web frontend, covering the full breadth of banking features (accounts & auth, transactions & transfers, cards & payments, loans & interest). The goal is to impress recruiters/engineers who view it — so the plan optimizes for **correct domain modeling (double-entry ledger), real security, clean architecture, observability, and a live deployment** with a polished UI and great docs.
+A **deployable banking-platform implementation** with a Java/Spring Boot backend and a React web frontend, covering accounts and authentication, transactions and transfers, cards and payments, loans and interest. The implementation emphasizes **correct domain modeling (double-entry ledger), security, clean architecture, observability, deployment, and clear technical documentation**.
 
-> ⚠️ This is a **simulated** bank (no real money / no real banking license). We integrate **Stripe in test mode** for cards/payments so it behaves realistically and safely.
+> ⚠️ This is a banking-platform test environment, not a licensed bank and not a service for processing real customer funds. Stripe is integrated in test mode for payment workflow validation.
 
 ---
 
