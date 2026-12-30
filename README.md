@@ -22,7 +22,7 @@ See [`PROJECT_PLAN.md`](./PROJECT_PLAN.md) for the full architecture and phased 
   **idempotency keys** (a retried request never double-spends), saved payees, transfer UI.
 - **Phase 4 — Cards & payments ✅** — tokenized **virtual cards** (one-time PAN, freeze/cancel,
   monthly spend limits), card purchases that debit the account, and **account top-ups** through a
-  **Stripe test-mode or mock payment gateway** (idempotent fulfilment).
+  **Stripe test-mode or local test payment gateway** (idempotent fulfilment).
 - **Phase 5 — Loans & interest ✅** — loan applications (KYC-gated), admin approval that
   generates an **amortization schedule** and disburses the principal, installment **repayments**,
   and a **scheduled job** that flags overdue installments. All disbursements/repayments flow
@@ -44,7 +44,7 @@ Remaining roadmap: observability and deployment.
 
 Domain events flow over Kafka topic `banking.events`; two consumer groups
 (`notifications`, `audit`) process every event independently and idempotently (deduped by
-`eventId`). Email uses a **stubbed delivery path by default**; set `SPRING_MAIL_HOST` (e.g. Mailtrap) for real SMTP.
+`eventId`). Email uses a **local test-delivery path by default**; set `SPRING_MAIL_HOST` (e.g. Mailtrap) for real SMTP.
 
 ### Loans API (Phase 5)
 
@@ -68,10 +68,10 @@ Equal monthly payments via the standard amortization formula (`BigDecimal`, conf
 | POST | `/api/v1/cards/{id}/freeze` `/unfreeze` `/cancel` | bearer | Card lifecycle |
 | POST | `/api/v1/cards/{id}/pay` | bearer | Card purchase (debits the account) |
 | POST | `/api/v1/payments/top-up` | bearer | Start a top-up (gateway intent) |
-| POST | `/api/v1/payments/{id}/confirm` | bearer | Confirm a top-up (mock gateway) |
+| POST | `/api/v1/payments/{id}/confirm` | bearer | Confirm a top-up (local test gateway) |
 | POST | `/api/v1/payments/webhook` | public | Stripe-signed webhook (real mode) |
 
-**Payment gateway:** runs in **mock** mode by default (no secrets — top-ups confirm via
+**Payment gateway:** runs in **local test** mode by default (no secrets — top-ups confirm via
 the `/confirm` endpoint). Set `STRIPE_SECRET_KEY` to switch to **real Stripe test mode**
 (PaymentIntents + signature-verified webhooks):
 
