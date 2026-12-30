@@ -1,8 +1,8 @@
 # Banking System
 
-A full-stack fintech platform replica created for a fintech platform to mirror its product workflows and provide an environment for running tests against them. The implementation covers account management, ledger operations, transfers, cards and payments, loans, notifications, and audit functionality.
+A full-stack fintech platform implementation developed to mirror a fintech platform's product workflows and provide an environment for running tests against them. The implementation covers account management, ledger operations, transfers, cards and payments, loans, notifications, and audit functionality.
 
-> **Purpose:** This project reproduces fintech-platform behavior for testing. It is a test environment, not a live banking service or a system for processing real customer funds. Payment integration supports Stripe test mode.
+> **Purpose:** This implementation reproduces fintech-platform workflows in a controlled test environment. It is not a live banking service and does not process real customer funds. Payment integration supports Stripe test mode.
 
 - **Backend:** Java 21, Spring Boot 3.5, Spring Security, JPA, PostgreSQL, Redis, Kafka, Flyway, springdoc/OpenAPI
 - **Frontend:** React 19 + TypeScript, Vite, Tailwind CSS, React Query, React Router
